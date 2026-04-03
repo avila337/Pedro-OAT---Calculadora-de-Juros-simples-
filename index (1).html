@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Juros Simples</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+
+      <header class="header">
+        <h1>Juros Simples</h1>
+        <p>Calcule o rendimento de um investimento ao longo do tempo</p>
+      </header>
+
+      <main class="card">
+
+        <div class="input-grid">
+
+          <div class="field">
+            <label for="principal">Valor inicial</label>
+            <div class="input-wrap">
+              <span class="prefix">R$</span>
+              <input
+                type="number"
+                id="principal"
+                placeholder="1000.00"
+                min="0"
+                step="0.01"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="taxa">Taxa mensal</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="taxa"
+                placeholder="2.5"
+                min="0"
+                step="0.01"
+              />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="meses">Período</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="meses"
+                placeholder="12"
+                min="1"
+                step="1"
+              />
+              <span class="suffix">meses</span>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="btn-calcular" id="btn-calcular">Calcular</button>
+
+        <section class="results hidden" id="results">
+
+          <div class="result-cards">
+            <div class="result-card">
+              <p class="result-label">Juros acumulados</p>
+              <p class="result-value" id="res-juros">—</p>
+            </div>
+            <div class="result-card highlight">
+              <p class="result-label">Montante total</p>
+              <p class="result-value" id="res-total">—</p>
+            </div>
+          </div>
+
+          <div class="formula-box" id="formula-box"></div>
+
+          <p class="chart-label">Evolução mês a mês</p>
+          <div class="chart-wrap">
+            <canvas id="grafico"></canvas>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="script.js"></script>
+
+  </body>
+</html>

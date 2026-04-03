@@ -1,0 +1,253 @@
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  background-color: #f0f4f2;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 660px;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0F6E56;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* =========================================
+   CARD PRINCIPAL
+   ========================================= */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* =========================================
+   GRID DE INPUTS
+   ========================================= */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap input {
+  width: 100%;
+  padding: 10px 36px 10px 36px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrap input:focus {
+  border-color: #1D9E75;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.15);
+}
+
+.input-wrap .prefix {
+  position: absolute;
+  left: 11px;
+  font-size: 13px;
+  color: #9ca3af;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.input-wrap .suffix {
+  position: absolute;
+  right: 11px;
+  font-size: 13px;
+  color: #9ca3af;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+/* Quando só tem suffix, remove padding esquerdo excessivo */
+.input-wrap:not(:has(.prefix)) input {
+  padding-left: 12px;
+}
+
+/* =========================================
+   BOTÃO CALCULAR
+   ========================================= */
+.btn-calcular {
+  width: 100%;
+  padding: 13px;
+  background: #1D9E75;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-bottom: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-calcular:hover {
+  background: #0F6E56;
+}
+
+.btn-calcular:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   RESULTADOS
+   ========================================= */
+.results {
+  border-top: 1.5px solid #f0f4f2;
+  padding-top: 1.5rem;
+}
+
+.results.hidden {
+  display: none;
+}
+
+/* Cards de resultado */
+.result-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.result-card {
+  background: #f0f4f2;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.result-card.highlight {
+  background: #e1f5ee;
+}
+
+.result-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.result-card.highlight .result-value {
+  color: #0F6E56;
+}
+
+/* Caixa de fórmula */
+.formula-box {
+  background: #f9fafb;
+  border-left: 3px solid #1D9E75;
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.formula-box strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* Gráfico */
+.chart-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.25rem;
+  }
+
+  .result-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .result-value {
+    font-size: 20px;
+  }
+}
